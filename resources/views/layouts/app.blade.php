@@ -142,9 +142,25 @@
                 <span>StudyNest</span>
             </a>
             <nav class="nav-links" aria-label="Main navigation">
-                <a href="#courses">Courses</a>
-                <a href="#features" class="nav-hide-mobile">Why StudyNest</a>
-                <a href="#courses" class="nav-cta">Browse Catalog</a>
+                <a href="{{ route('home') }}#courses">Courses</a>
+                @auth
+                    <a href="{{ route('dashboard') }}">Dashboard</a>
+                    <span class="nav-hide-mobile" style="font-size: 0.85rem; color: var(--text); font-weight: 600;">
+                        {{ auth()->user()->name }}
+                        <span style="background: var(--primary-soft); color: var(--primary); padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; text-transform: capitalize; margin-left: 0.25rem;">
+                            {{ auth()->user()->role }}
+                        </span>
+                    </span>
+                    <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                        @csrf
+                        <button type="submit" class="nav-cta" style="border: none; cursor: pointer; font-family: inherit; font-size: 0.9rem;">
+                            Logout
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}">Login</a>
+                    <a href="{{ route('register') }}" class="nav-cta">Register</a>
+                @endauth
             </nav>
         </div>
     </header>

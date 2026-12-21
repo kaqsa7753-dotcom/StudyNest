@@ -10,6 +10,10 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        $admins = [
+            ['name' => 'StudyNest Admin', 'email' => 'admin@studynest.test', 'role' => 'admin'],
+        ];
+
         $instructors = [
             ['name' => 'Dr. Elena Vance', 'email' => 'elena.vance@studynest.test', 'role' => 'instructor'],
             ['name' => 'Marcus Sterling', 'email' => 'marcus.sterling@studynest.test', 'role' => 'instructor'],
@@ -24,7 +28,7 @@ class UserSeeder extends Seeder
             ['name' => 'Ethan Brooks', 'email' => 'ethan.brooks@studynest.test', 'role' => 'student'],
         ];
 
-        foreach (array_merge($instructors, $students) as $user) {
+        foreach (array_merge($admins, $instructors, $students) as $user) {
             User::updateOrCreate(
                 ['email' => $user['email']],
                 [
