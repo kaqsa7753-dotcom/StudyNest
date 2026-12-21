@@ -24,7 +24,9 @@ return new class extends Migration
             $table->unique(['student_id', 'course_id']);
         });
 
-        DB::statement('ALTER TABLE enrollments ADD CONSTRAINT chk_enrollments_progress CHECK (progress_percentage >= 0 AND progress_percentage <= 100)');
+        if (DB::getDriverName() !== 'sqlite') {
+            DB::statement('ALTER TABLE enrollments ADD CONSTRAINT chk_enrollments_progress CHECK (progress_percentage >= 0 AND progress_percentage <= 100)');
+        }
     }
 
     public function down(): void
