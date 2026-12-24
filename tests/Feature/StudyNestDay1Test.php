@@ -32,6 +32,7 @@ class StudyNestDay1Test extends TestCase
             'level' => 'Beginner',
             'price' => 49.99,
             'instructor_id' => $instructor->id,
+            'is_published' => true,
         ]);
 
         $response = $this->get('/');
