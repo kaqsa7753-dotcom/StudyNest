@@ -259,7 +259,9 @@
                                 <span class="badge-category">{{ $course->category }}</span>
                                 <span class="badge-level">{{ $course->level }}</span>
                             </div>
-                            <h3 class="course-title">{{ $course->title }}</h3>
+                            <h3 class="course-title">
+                                <a href="{{ route('courses.show', $course->slug) }}">{{ $course->title }}</a>
+                            </h3>
                             <p class="course-desc">{{ Str::limit($course->description, 115) }}</p>
                         </div>
 
