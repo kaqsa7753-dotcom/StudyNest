@@ -16,6 +16,7 @@ class HomeController extends Controller
 
         try {
             $courses = Course::query()
+                ->published()
                 ->with('instructor:id,name')
                 ->withCount('lessons')
                 ->orderBy('id')

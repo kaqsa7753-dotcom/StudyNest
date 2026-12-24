@@ -73,7 +73,7 @@ class CourseSeeder extends Seeder
         foreach ($courses as $course) {
             Course::updateOrCreate(
                 ['slug' => $course['slug']],
-                $course
+                array_merge($course, ['is_published' => true])
             );
         }
     }

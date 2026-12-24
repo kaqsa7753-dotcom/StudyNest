@@ -20,13 +20,20 @@ class Course extends Model
         'level',
         'price',
         'instructor_id',
+        'is_published',
     ];
 
     protected function casts(): array
     {
         return [
             'price' => 'decimal:2',
+            'is_published' => 'boolean',
         ];
+    }
+
+    public function scopePublished($query)
+    {
+        return $query->where('is_published', true);
     }
 
     public function instructor(): BelongsTo
