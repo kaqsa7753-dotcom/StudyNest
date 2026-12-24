@@ -77,6 +77,7 @@ php artisan test
 ## Screenshots
 - Save a full-page screenshot of the running homepage (`http://127.0.0.1:8000`) to `screenshots/homepage.png` after starting MariaDB and seeding the database.
 
-## Architecture & Auth Documentation
+## Architecture, Auth & API Documentation
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System architecture, database schema, and Day 1 design.
 - [`docs/AUTH.md`](docs/AUTH.md) — Day 2 authentication, session security, RBAC, and rate limiting.
+- [`docs/API.md`](docs/API.md) — Day 3 Course & Lesson Management API and ownership rules.
