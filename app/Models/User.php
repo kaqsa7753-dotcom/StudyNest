@@ -66,4 +66,9 @@ class User extends Authenticatable
             ->withPivot(['enrolled_at', 'progress_percentage'])
             ->withTimestamps();
     }
+
+    public function lessonCompletions(): HasMany
+    {
+        return $this->hasMany(LessonCompletion::class, 'student_id');
+    }
 }
