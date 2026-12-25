@@ -6,8 +6,10 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InstructorCourseController;
+use App\Http\Controllers\LessonPlayerController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -44,6 +46,17 @@ Route::middleware(['auth', 'no-cache'])->group(function (): void {
     Route::get('/student/learning', [DashboardController::class, 'studentLearning'])
         ->middleware('role:student,admin')
         ->name('student.learning');
+
+    Route::post('/courses/{slug}/enrol', [EnrollmentController::class, 'store'])
+        ->middleware('role:student,admin')
+        ->name('courses.enrol');
+
+    Route::get('/courses/{slug}/lessons/{lesson}', [LessonPlayerController::class, 'show'])
+        ->name('lessons.show');
+    Route::post('/courses/{slug}/lessons/{lesson}/complete', [LessonPlayerController::class, 'complete'])
+        ->name('lessons.complete');
+    Route::delete('/courses/{slug}/lessons/{lesson}/complete', [LessonPlayerController::class, 'incomplete'])
+        ->name('lessons.incomplete');
 
     Route::get('/admin', [DashboardController::class, 'adminPanel'])
         ->middleware('role:admin')
