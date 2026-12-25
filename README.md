@@ -81,3 +81,4 @@ php artisan test
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System architecture, database schema, and Day 1 design.
 - [`docs/AUTH.md`](docs/AUTH.md) — Day 2 authentication, session security, RBAC, and rate limiting.
 - [`docs/API.md`](docs/API.md) — Day 3 Course & Lesson Management API and ownership rules.
+- [`docs/LEARNING.md`](docs/LEARNING.md) — Day 4 enrolment, student dashboard, lesson player, and progress tracking.
